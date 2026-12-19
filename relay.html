@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>relay</title><body>relay<script>
 (async()=>{const list=decodeURIComponent(location.hash.slice(1)).split(',').filter(Boolean);
-for(const p of list){const b=await (await fetch(p)).arrayBuffer();window.opener&&window.opener.postMessage({relayFile:p,buf:b},'https://appstoreconnect.apple.com',[b]);}
-window.opener&&window.opener.postMessage({relayDone:list.length},'https://appstoreconnect.apple.com');})();
+for(const p of list){const b=await (await fetch(p)).arrayBuffer();(window.opener||window.parent).postMessage({relayFile:p,buf:b},'https://appstoreconnect.apple.com',[b]);}
+(window.opener||window.parent).postMessage({relayDone:list.length},'https://appstoreconnect.apple.com');})();
 </script>
